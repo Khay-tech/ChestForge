@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChestForge</title>
+    <meta name="description" content="Professional chest workout generator with 8-week periodization, autoregulation, and performance tracking">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/placeholder.svg?height=32&width=32" type="image/svg+xml">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>ChestForge</h1>
+                    <div class="tagline">Transform Your Chest Workout</div>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-view="today">Today</button>
+                    <button class="nav-btn" data-view="weekly">Weekly</button>
+                    <button class="nav-btn" data-view="progress">Progress</button>
+                    <button class="nav-btn" data-view="settings">Settings</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Today's Workout View -->
+            <div id="today-view" class="view active">
+                <div class="view-header">
+                    <div>
+                        <h2 id="workout-date">Today's Workout</h2>
+                        <div class="phase-indicator">
+                            <span class="phase-label">Phase:</span>
+                            <span id="current-phase" class="phase-badge">accumulation</span>
+                            <span class="week-label">Week:</span>
+                            <span id="current-week">1</span>
+                        </div>
+                    </div>
+                    <div class="target-stimulus">
+                        <span class="stimulus-label">Target:</span>
+                        <div id="stimulus-tags" class="stimulus-tags"></div>
+                    </div>
+                </div>
+
+                <!-- Warmup -->
+                <div class="workout-card">
+                    <h3>🔥 Warmup</h3>
+                    <div id="warmup-list" class="exercise-list"></div>
+                </div>
+
+                <!-- Main Exercises -->
+                <div class="workout-card">
+                    <h3>💪 Main Exercises</h3>
+                    <div id="main-exercises" class="exercise-list"></div>
+                </div>
+
+                <!-- Accessories -->
+                <div class="workout-card">
+                    <h3>🎯 Accessories</h3>
+                    <div id="accessories" class="exercise-list"></div>
+                </div>
+
+                <!-- Cooldown -->
+                <div class="workout-card">
+                    <h3>🧘 Cooldown</h3>
+                    <div id="cooldown-list" class="exercise-list"></div>
+                </div>
+
+                <!-- Workout Notes -->
+                <div class="workout-card">
+                    <h4>📝 Training Notes</h4>
+                    <p id="workout-notes-text"></p>
+                </div>
+            </div>
+
+            <!-- Weekly Plan View -->
+            <div id="weekly-view" class="view">
+                <div class="view-header">
+                    <h2>Weekly Plan</h2>
+                    <div class="week-controls">
+                        <button id="prev-week" class="week-btn">← Previous</button>
+                        <span class="current-week-display">Week <span id="display-week">1</span></span>
+                        <button id="next-week" class="week-btn">Next →</button>
+                    </div>
+                </div>
+
+                <div id="weekly-plan" class="weekly-grid"></div>
+            </div>
+
+            <!-- Progress View -->
+            <div id="progress-view" class="view">
+                <div class="view-header">
+                    <h2>Progress Tracking</h2>
+                </div>
+
+                <div class="progress-grid">
+                    <!-- Performance Stats -->
+                    <div class="stats-card">
+                        <h3>📊 Performance Stats</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">Average RIR</span>
+                            <span id="avg-rir" class="stat-value">N/A</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Hit Rate</span>
+                            <span id="hit-rate" class="stat-value">N/A</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Sessions</span>
+                            <span id="total-sessions" class="stat-value">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Personal Records -->
+                    <div class="prs-card">
+                        <h3>🏆 Personal Records</h3>
+                        <div class="pr-item">
+                            <span class="pr-label">Best Single Set</span>
+                            <span id="best-single" class="pr-value">N/A</span>
+                        </div>
+                        <div class="pr-item">
+                            <span class="pr-label">2-Minute Test</span>
+                            <span id="best-two-min" class="pr-value">N/A</span>
+                        </div>
+                    </div>
+
+                    <!-- Recent Sessions -->
+                    <div class="stats-card recent-sessions">
+                        <h3>📈 Recent Sessions</h3>
+                        <div id="recent-sessions-list" class="sessions-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings-view" class="view">
+                <div class="view-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- User Settings -->
+                    <div class="settings-card">
+                        <h3>👤 User Settings</h3>
+                        <div class="setting-item">
+                            <label for="current-week-setting">Current Week</label>
+                            <select id="current-week-setting">
+                                <option value="1">Week 1</option>
+                                <option value="2">Week 2</option>
+                                <option value="3">Week 3</option>
+                                <option value="4">Week 4</option>
+                                <option value="5">Week 5</option>
+                                <option value="6">Week 6</option>
+                                <option value="7">Week 7</option>
+                                <option value="8">Week 8</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="user-id">User ID</label>
+                            <input type="text" id="user-id" placeholder="Enter your user ID">
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="settings-card">
+                        <h3>💾 Data Management</h3>
+                        <button id="export-data" class="action-btn">Export Data</button>
+                        <button id="import-data" class="action-btn">Import Data</button>
+                        <button id="clear-data" class="action-btn danger">Clear All Data</button>
+                        <input type="file" id="import-file" accept=".json" style="display: none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Exercise Modal -->
+    <div id="exercise-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-exercise-name">Exercise Details</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Added video player section -->
+                <button id="show-video" class="show-video-btn">▶️ Watch Form Video</button>
+                
+                <div id="video-container" class="video-container">
+                    <div class="video-header">
+                        <span class="video-title">Exercise Demonstration</span>
+                        <button id="close-video" class="close-video-btn">Hide</button>
+                    </div>
+                    <div class="video-player">
+                        <iframe id="exercise-video" 
+                                src="" 
+                                title="Exercise demonstration video"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Exercise Details -->
+                <div class="exercise-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Sets</span>
+                        <span id="modal-sets" class="detail-value">4</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Target Reps</span>
+                        <span id="modal-reps" class="detail-value">8-12</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Target RIR</span>
+                        <span id="modal-rir" class="detail-value">2</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Rest Time</span>
+                        <span id="modal-rest" class="detail-value">90s</span>
+                    </div>
+                    <div id="modal-tempo-row" class="detail-row">
+                        <span class="detail-label">Tempo</span>
+                        <span id="modal-tempo" class="detail-value">3-1-X-1</span>
+                    </div>
+                </div>
+
+                <!-- Set Logging -->
+                <div class="set-logging">
+                    <h4>Log Your Sets</h4>
+                    <div id="sets-container"></div>
+                    <button id="add-set" class="add-set-btn">+ Add Set</button>
+                </div>
+
+                <!-- Rest Timer -->
+                <div class="rest-timer">
+                    <h4>Rest Timer</h4>
+                    <div class="timer-display">
+                        <span id="timer-minutes">01</span>:<span id="timer-seconds">30</span>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="start-timer" class="timer-btn">Start</button>
+                        <button id="pause-timer" class="timer-btn">Pause</button>
+                        <button id="reset-timer" class="timer-btn">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="workout-generator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

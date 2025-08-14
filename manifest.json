@@ -1,0 +1,21 @@
+{
+  "name": "ChestForge - Professional Workout Generator",
+  "short_name": "ChestForge",
+  "description": "Professional chest workout generator with 8-week periodization, autoregulation, and performance tracking",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/placeholder.svg?height=192&width=192",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/placeholder.svg?height=512&width=512",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
